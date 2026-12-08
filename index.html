@@ -29,8 +29,6 @@
    KAPADOKYA BALONU: Anatolian Dawn Aeronautical Expedition Design System
    Own Identity: Deep Volcanic Obsidian & Polished Brass with Sunrise Embers
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
-
 :root {
   color-scheme: dark;
   --font-title: 'Cinzel', Georgia, serif;
@@ -1705,6 +1703,16 @@ input[type=range] {
   .toasts { top: calc(56px + var(--sa-t)); }
 }
 
+/* v2.2: ilk uçuşta koç adımına göre parlayan düğme, iniş sonrası seri/rekor satırı */
+.cbtn.burn.tip:not(.on), .cbtn.vent.tip:not(.on) { border-color: #FFF4D2; box-shadow: 0 0 0 3px var(--gold-ink), 0 0 20px var(--gold); animation: ready-pulse 1.4s infinite ease-in-out; }
+.rmore { margin: 6px 0; text-align: center; font-size: 13.5px; color: var(--ink2); display: grid; gap: 2px; }
+.rmore b { color: var(--gold-ink); }
+.rmore .pop { display: inline-block; animation: rmorepop .5s ease-out; }
+@keyframes rmorepop { 0% { transform: scale(.7); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cbtn.tip, .rmore .pop { animation: none !important; }
+}
+html[data-arena-reduced-motion] :is(.cbtn.tip, .rmore .pop) { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .mascot img, .toast, .polaroid, .pfact, .lrow.gust, .cbtn.ready, .fbar.low i { animation: none !important; }
   .toast.out { transition: none !important; transform: none; }
@@ -2032,7 +2040,10 @@ a.btn { text-decoration: none; }
   try {
     if (root.navigator && typeof navigator.vibrate === 'function' && !navigator.__arenaWrapped) {
       var vib = navigator.vibrate.bind(navigator);
-      navigator.vibrate = function (p) { return settings.vibration ? vib(p) : false; };
+      navigator.vibrate = function (p) { 
+        var s = (typeof window !== 'undefined' && window.settings) || (typeof settings !== 'undefined' ? settings : {}); 
+        return s.vibration !== false && s.haptics !== false ? vib(p) : false; 
+      };
       navigator.__arenaWrapped = true;
     }
   } catch (e) {}
@@ -3154,7 +3165,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
         </div>
       </div>
       <div class="best" id="best-line"></div>
-      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button">v2.1 · Kasım 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
+      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button" data-t="verTag">v2.2 · Aralık 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
     </div>
   </div>
 
@@ -3211,7 +3222,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
   <div class="overlay" id="ov-news" hidden>
     <div class="panel glass ov-scroll">
       <h2 style="margin:0 0 4px" data-t="news"></h2>
-      <p class="sub" style="color:var(--ink2);margin:0 0 10px">v2.1 · Kasım 2026</p>
+      <p class="sub" style="color:var(--ink2);margin:0 0 10px" data-t="verTag">v2.2 · Aralık 2026</p>
       <ul class="news-list" id="news-list"></ul>
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" id="b-newsclose"><svg><use href="#i-back"/></svg><span data-t="back"></span></button></div>
     </div>
@@ -3222,6 +3233,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <div class="panel glass wide ov-scroll">
       <h2 style="margin:0 0 10px" data-t="karne"></h2>
       <div class="karne-sum" id="karne-sum"></div>
+      <div class="karne-sum" id="karne-stats"></div>
       <table class="ktable" id="karne-table"></table>
       <h3 class="serif" style="margin:0 0 8px;color:var(--gold-ink)" data-t="achTitle"></h3>
       <div class="ach" id="karne-ach"></div>
@@ -3256,6 +3268,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
       <div class="kv" id="r-kv"></div>
       <div class="slist" id="r-list"></div>
       <div class="rec" id="r-rec" hidden></div>
+      <div class="rmore" id="r-more" hidden></div>
       <div class="rfact" id="r-fact" hidden></div>
       <div class="rshot" id="r-shot" hidden></div>
       <div class="row" style="justify-content:flex-end">
@@ -3712,9 +3725,9 @@ const CORE = (() => {
         const hapticsActive = (typeof settings !== 'undefined' ? settings.haptics : (typeof SET !== 'undefined' ? SET.haptics : (typeof window !== 'undefined' && window.settings ? window.settings.haptics : true)));
         if (hapticsActive && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
           if (vy > 1.2) {
-            navigator.vibrate([60, 40, 60]); // hard landing / bump
+            vibrate([60, 40, 60]); // hard landing / bump
           } else if (vy > 0.4) {
-            navigator.vibrate(40); // touchdown
+            vibrate(40); // touchdown
           }
         }
       } catch (err) {}
@@ -3934,7 +3947,10 @@ if (!Array.isArray(PROG.notes)) PROG.notes = [];
 const BEST = load('best', { stars: 0, flights: 0 });
 // Daily Flight: its own key, never touches PROG
 const DAILY = load('daily', { date: '', flight: 0, score: -1, stars: 0, tries: 0 });
-if (FLAG.auto || FLAG.nosave) { PROG.stars = []; PROG.done = []; PROG.best = []; PROG.last = -1; PROG.notes = []; }
+// v2.2: Pilot istatistikleri ve yumuşak iniş serisi. Kendi anahtarı (arena.kapadokya.stats); PROG/BEST/DAILY'ye dokunmaz.
+const STATS = load('stats', { flown: 0, landed: 0, soft: 0, air: 0, streak: 0, bestStreak: 0 });
+for (const k of ['flown', 'landed', 'soft', 'air', 'streak', 'bestStreak']) if (!Number.isFinite(STATS[k]) || STATS[k] < 0) STATS[k] = 0;
+if (FLAG.auto || FLAG.nosave) { PROG.stars = []; PROG.done = []; PROG.best = []; PROG.last = -1; PROG.notes = []; Object.assign(STATS, { flown: 0, landed: 0, soft: 0, air: 0, streak: 0, bestStreak: 0 }); }
 function saveSettings() { store('settings', SET); }
 function saveProg() { store('save', PROG); }
 
@@ -4025,6 +4041,11 @@ const I18N = {
     badgeFirst: 'İlk iniş', badge3: 'Üç yıldızlı uçuş', badgeAll: 'Vadinin pilotu',
     karne: 'Pilot Karnesi', news: 'Yenilikler', otherGames: 'Diğer oyunlar', achTitle: 'Başarımlar', achNew: 'Yeni başarım', achMany: '{n} yeni başarım · Pilot Karnesi\'ne bak', kFlight: 'Uçuş', kStars: 'Yıldız', kScore: 'Skor', kTime: 'Süre', kFuel: 'Yakıt', kStarsTot: 'Toplam yıldız', kDone: 'Biten uçuş', kDaily: 'Günlük en iyi', kNotes: 'Defter notu',
     a_first: 'İlk iniş', a_first_d: 'Bir uçuşu pistte bitir.', a_3star: 'Üç yıldız', a_3star_d: 'Herhangi bir uçuşta üç yıldız al.', a_r0: 'Göreme turu', a_r0_d: 'Göreme\'nin 4 uçuşunu bitir.', a_r1: 'Uçhisar turu', a_r1_d: 'Uçhisar\'ın 4 uçuşunu bitir.', a_r2: 'Vadi turu', a_r2_d: 'Vadinin 4 uçuşunu bitir.', a_all: 'Vadinin pilotu', a_all_d: '12 uçuşun hepsini bitir.', a_perfect: 'Kusursuz sezon', a_perfect_d: '36 yıldızın hepsini topla.', a_saver: 'Tasarruflu pilot', a_saver_d: 'Yakıtın en az yarısı kalarak in.', a_daily: 'Günün pilotu', a_daily_d: 'Günlük uçuşu bitir.', a_notes: 'Vadi bilgini', a_notes_d: 'Vadi Defteri\'ndeki 6 notun hepsini aç.',
+    streakLine: 'Yumuşak iniş serisi: {n} · rekor {b}', streakNew: 'Yeni seri rekoru!', streakEnd: 'Seri bitti ({n}), bir daha dene', vsBest: 'Önceki en iyi {p} puan · fark {d}', restartAsk: 'Baştan almak için R\'ye tekrar bas',
+    sFlown: 'Toplam uçuş', sAir: 'Havada geçen süre', sSoft: 'Yumuşak iniş', sBest: 'En uzun seri',
+    verTag: 'v2.2 · Aralık 2026',
+    newsTitle4: 'İniş serisi ve hızlı baştan alma', newsTitle4Touch: 'İniş serisi ve istatistikler', newsBody4: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. Uçuşta R\'ye iki kez basınca uçuş baştan başlar. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
+    newsBody4Touch: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
     newsTitle1: 'Pilot Karnesi', newsBody1: 'Her uçuşun en iyi skoru, süresi ve kalan yakıtı bir tabloda. Başarımlar kayıtlı ilerlemenden hesaplanır: eski kayıtların açtıkları da hemen görünür.',
     newsTitle2: 'Telefonda düzeltme', newsBody2: 'Üst çubuktaki yıldızlar dar ekranda artık ekran dışına taşmıyor.',
     newsTitle3: 'Sürüm etiketi ve bağlantılar', newsBody3: 'Ana menüde sürüm etiketi, bu pencere ve diğer oyunlara bağlantı eklendi. Sayfa; paylaşım kartı, tarayıcı rengi ve simge ile Türkçe açıklama aldı; 404 sayfası eklendi.',
@@ -4083,6 +4104,11 @@ const I18N = {
     badgeFirst: 'First landing', badge3: 'Three-star flight', badgeAll: 'Pilot of the valley',
     karne: 'Pilot Log', news: 'What\'s new', otherGames: 'More games', achTitle: 'Achievements', achNew: 'New achievement', achMany: '{n} new achievements · see the Pilot Log', kFlight: 'Flight', kStars: 'Stars', kScore: 'Score', kTime: 'Time', kFuel: 'Fuel', kStarsTot: 'Total stars', kDone: 'Flights done', kDaily: 'Daily best', kNotes: 'Notebook',
     a_first: 'First landing', a_first_d: 'Finish a flight on the field.', a_3star: 'Three stars', a_3star_d: 'Earn three stars on any flight.', a_r0: 'Göreme tour', a_r0_d: 'Finish the 4 flights of Göreme.', a_r1: 'Uçhisar tour', a_r1_d: 'Finish the 4 flights of Uçhisar.', a_r2: 'Valley tour', a_r2_d: 'Finish the 4 flights of the valley.', a_all: 'Pilot of the valley', a_all_d: 'Finish all 12 flights.', a_perfect: 'Perfect season', a_perfect_d: 'Collect all 36 stars.', a_saver: 'Thrifty pilot', a_saver_d: 'Land with at least half your fuel left.', a_daily: 'Pilot of the day', a_daily_d: 'Finish the Daily Flight.', a_notes: 'Valley scholar', a_notes_d: 'Unlock all 6 Valley Notebook notes.',
+    streakLine: 'Soft-landing streak: {n} · best {b}', streakNew: 'New streak record!', streakEnd: 'Streak ended at {n}, go again', vsBest: 'Previous best {p} pts · {d}', restartAsk: 'Press R again to restart',
+    sFlown: 'Flights flown', sAir: 'Time aloft', sSoft: 'Soft landings', sBest: 'Best streak',
+    verTag: 'v2.2 · December 2026',
+    newsTitle4: 'Landing streak and quick restart', newsTitle4Touch: 'Landing streak and stats', newsBody4: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. Press R twice in flight to restart it. On the first flights the button for the current tip glows.',
+    newsBody4Touch: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. On the first flights the button for the current tip glows.',
     newsTitle1: 'Pilot Log', newsBody1: 'The best score, time and fuel left of every flight in one table. Achievements are worked out from your saved progress, so old saves show what they already earned.',
     newsTitle2: 'Phone fix', newsBody2: 'The stars in the top bar no longer run off the edge of narrow screens.',
     newsTitle3: 'Version tag and links', newsBody3: 'The main menu now shows the version, this window and a link to the other games. The page got a share card, browser colour, icon and a proper description; a 404 page was added.',
@@ -4665,6 +4691,7 @@ function placePeople(on) {
 const CROWD_COLS = [0xc0392b, 0x2e6fb7, 0xf2c14e, 0x3a9a5b, 0x8e44ad, 0x16a3a3, 0xd35400, 0xe84393, 0x1f3a93, 0xf39c12, 0x27ae60, 0xb03a5b];
 function buildCrowd() {
   const n = SET.quality === 'low' ? 22 : 36;
+  CROWD.n = n;
   const eg = envelopeGeo(0xffffff, 0xfff0dc, null, isLow() ? 16 : 32);
   const env = new THREE.InstancedMesh(eg, shadeEnvelope(new THREE.MeshLambertMaterial({ vertexColors: true })), n);
   const bas = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.1, 1.6).translate(0, 0.55, 0), new THREE.MeshLambertMaterial({ map: wickerTex }), n);
@@ -5019,7 +5046,7 @@ const G = {
   resultT: -1, endT: 0, hintT: 0, lastToast: {}, introT: 0, ending: false, dispFuel: 1,
   daily: null, flightNotes: [], gustT: 0, gustCD: 0, gustWarn: 0, gustRow: -1,
   reduced: false, share: null, // Arena "Reduce motion" (no camera shake, no shutter flash); what the open Share button shares
-  takeoffTO: null, hintTO: null,
+  takeoffTO: null, hintTO: null, ezanTO: null,
 };
 // Input coach for flights 1-2: each step ticks only on the matching player input
 const COACH = { on: false, step: 0, done: false, ticks: [], burnT: 0, ventT: -99, layer0: -1, relT: 0, hideT: 0 };
@@ -5045,13 +5072,13 @@ function dailyInfo(date) {
 }
 function applyDaily(F, D) { F.layers = D.winds.map(L => ({ ...L, v: C.vecOf(L.dir, L.spd) })); }
 function startDaily(date) { const D = dailyInfo(date || todayStr()); startFlight(D.idx, D); }
-function restartFlight() { clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); G.takeoffTO = G.hintTO = null; startFlight(G.idx, G.daily); }
+function restartFlight() { clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); clearTimeout(G.ezanTO); G.takeoffTO = G.hintTO = G.ezanTO = null; startFlight(G.idx, G.daily); }
 function startFlight(i, daily) { if (glFail) return;
-  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); G.takeoffTO = G.hintTO = null;
+  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); clearTimeout(G.ezanTO); G.takeoffTO = G.hintTO = G.ezanTO = null;
   G.daily = daily || null;
   G.idx = i; G.F = C.newFlight(i); C.botReset();
   if (G.daily) applyDaily(G.F, G.daily);
-  G.screen = 'play'; G.paused = false; G.acc = 0; G.resultT = -1; G.ending = false; G.hintT = 0; G.introT = 0;
+  G.screen = 'play'; G.paused = false; G.acc = 0; G.resultT = -1; G.ending = false; G.hintT = 0; G.introT = 0; restartAskT = 0;
   G.keys.burn = G.keys.vent = false; G.btn.burn = G.btn.vent = false; G.mouseBurn = false;
   G.flightNotes = []; G.gustT = 0; G.gustCD = 0; G.gustRow = -1;
   if (!G.daily) { PROG.last = i; saveProg(); }
@@ -5076,7 +5103,7 @@ function startFlight(i, daily) { if (glFail) return;
   if (!COACH.on) G.takeoffTO = G.hintTO = setTimeout(() => { G.takeoffTO = G.hintTO = null; toast(t('liftHint'), 'info'); }, 900);
 }
 function hideHud() {
-  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); G.takeoffTO = G.hintTO = null;
+  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); clearTimeout(G.ezanTO); G.takeoffTO = G.hintTO = G.ezanTO = null;
   for (const id of ['hud', 'ladder', 'gpanel', 'inst', 'ctl', 'hint', 'polaroid', 'coach', 'pfact']) $(id).hidden = true;
 }
 function stepFixed(h) {
@@ -5136,7 +5163,10 @@ function coachStep(F, inp, h) {
 }
 function buildCoach() {
   const el = $('coach');
-  if (!COACH.on || G.screen !== 'play') { el.hidden = true; return; }
+  // v2.2: sıradaki ipucunun düğmesi parlar (adım 1: brülör, adım 3: supap); ipuçları kapalıysa ya da bitince söner
+  const tipStep = COACH.on && !COACH.done && SET.tips !== false && G.screen === 'play' && G.F && !G.F.over ? COACH.step : -1;
+  $('c-burn').classList.toggle('tip', tipStep === 0); $('c-vent').classList.toggle('tip', tipStep === 2);
+  if (!COACH.on || SET.tips === false || G.screen !== 'play' || (G.F && G.F.over)) { el.hidden = true; return; }
   el.hidden = false;
   $('coach-l').innerHTML = COACH_KEYS.map((key, i) => `<li class="${i < COACH.step ? 'ok' : i === COACH.step ? 'now' : ''}"><i>${i < COACH.step ? '<svg><use href="#i-ok"/></svg>' : i + 1}</i><span>${t(key)}</span></li>`).join('');
   $('coach-l').dataset.n = `${Math.min(COACH.step + 1, 4)}/4`;
@@ -5187,11 +5217,15 @@ function onFlightEnd(F, res) {
   }
   const i = G.idx, prevStars = PROG.stars[i] || 0;
   res.prevStars = prevStars;
+  buildCoach();
+  recordStats(res);
+  if (res.ok && res.sess.n >= 2 && !FLAG.auto && !G.simming) setTimeout(() => { if (G.F === F && !G.paused) sfx.chime(); }, 700); // seri sesi (efekt sesi kapalıysa duyulmaz)
   if (G.daily) {
     // Daily Flight: its own best, PROG and BEST stay untouched
     const D = G.daily;
     if (DAILY.date !== D.date) Object.assign(DAILY, { date: D.date, flight: D.idx, score: -1, stars: 0, tries: 0 });
     DAILY.tries++;
+    res.prevBest = Number.isFinite(DAILY.score) && DAILY.score >= 0 ? DAILY.score : null;
     res.dailyRec = res.ok && res.score > DAILY.score;
     if (res.ok) { DAILY.score = Math.max(DAILY.score, res.score); DAILY.stars = Math.max(DAILY.stars, res.starN); }
     store('daily', DAILY);
@@ -5203,6 +5237,7 @@ function onFlightEnd(F, res) {
   }
   if (res.ok) { const n = unlockNote([NOTE_FLIGHT[i % 3]]); if (n) G.flightNotes.push(n); }
   if (res.ok) { arenaAward('kapadokya-first', 'badgeFirst'); if (res.starN >= 3) arenaAward('kapadokya-3star', 'badge3'); }
+  res.prevBest = PROG.best[i] && Number.isFinite(PROG.best[i].score) ? PROG.best[i].score : null;
   if (res.ok) {
     PROG.done[i] = true;
     if (res.starN > prevStars) PROG.stars[i] = res.starN;
@@ -5217,6 +5252,18 @@ function onFlightEnd(F, res) {
   G.result = res; G.resultT = 1.6;
   if (FLAG.auto) BOTLOG.push({ flight: i + 1, ok: res.ok, stars: res.starN, goals: `${res.goals}/${res.goalsN}`, fuel: res.fuelPct, score: res.score, time: Math.round(res.time) });
 }
+// v2.2: her uçuş sonu bir kez çağrılır. Yumuşak iniş = oyunun kendi eşiği (skor >= 65, "landed"); sert iniş ya da başarısızlık seriyi sıfırlar.
+function recordStats(res) {
+  const soft = res.ok && res.score >= 65, prev = STATS.streak;
+  STATS.flown++; STATS.air += Math.max(0, Math.round(res.time) || 0);
+  if (res.ok) STATS.landed++;
+  if (soft) { STATS.soft++; STATS.streak++; } else STATS.streak = 0;
+  const isBest = STATS.streak > STATS.bestStreak && STATS.streak >= 2;
+  if (STATS.streak > STATS.bestStreak) STATS.bestStreak = STATS.streak;
+  res.sess = { n: STATS.streak, best: STATS.bestStreak, prev, isBest };
+  store('stats', STATS);
+}
+function fmtAir(s) { s = Math.max(0, Math.floor(s) || 0); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}:${String(m).padStart(2, '0')}` + (SET.lang === 'tr' ? ' sa' : ' h') : `${m}:${String(s % 60).padStart(2, '0')}`; }
 function totalStars() { let s = 0; for (let i = 0; i < NF; i++) s += PROG.stars[i] || 0; return s; }
 function unlocked(i) { return i === 0 || !!PROG.done[i - 1] || !!PROG.done[i]; }
 function showResult() {
@@ -5235,6 +5282,12 @@ function showResult() {
     `<div><svg><use href="#i-pax"/></svg>${t('passengers')}: ${mood(r.fright)} · ${t('damage')} ${r.damage}%</div>` : '';
   $('r-rec').hidden = !r.newRecord && !r.dailyRec; $('r-rec').textContent = t(r.dailyRec ? 'dailyRec' : 'newRecord');
   if (G.daily) $('r-sub').textContent = t('dailySub', { d: G.daily.date, f: L2(F.D.n), s: Math.max(0, DAILY.score) }) + (r.streak ? ' · ' + t('dailyStreak', { s: r.streak.streak, b: r.streak.best }) : '') + (r.ok ? '' : ' · ' + t('failSub'));
+  // v2.2: seri satırı ve önceki en iyiyle fark
+  const more = [], ss = r.sess;
+  if (ss && r.ok && ss.n >= 2) more.push(`<span><b${ss.isBest && !G.reduced ? ' class="pop"' : ''}>${t('streakLine', { n: ss.n, b: ss.best })}</b>${ss.isBest ? ' · ' + t('streakNew') : ''}</span>`);
+  else if (ss && ss.prev >= 2) more.push(`<span>${t('streakEnd', { n: ss.prev })}</span>`);
+  if (r.ok && r.prevBest != null) { const d = r.score - r.prevBest; more.push(`<span>${t('vsBest', { p: r.prevBest, d: d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '±0' })}</span>`); }
+  $('r-more').hidden = !more.length; $('r-more').innerHTML = more.join('');
   const shareLines = [t('shareFlight', { f: L2(F.D.n), sc: r.ok ? r.score : 0, st: r.starN || 0 })];
   if (G.daily) shareLines.unshift(t('shareDaily', { d: G.daily.date, s: r.streak ? r.streak.streak : ARENA ? ARENA.daily(ARENA_ID).streak : 0 }));
   G.share = { title: 'Kapadokya Balonu', lines: shareLines, url: GAME_URL }; $('b-rshare').hidden = !ARENA;
@@ -5732,9 +5785,9 @@ canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointerca
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 1 / 1.12); }, { passive: false });
 function zoom(f) { if (VF.on) { VF.fov = clamp(VF.fov * f, 28, 68); return; } if (G.cam.mode === 'map') G.cam.mapH = clamp(G.cam.mapH * f, 250, 1600); else G.cam.dist = clamp(G.cam.dist * f, 22, 420); }
-let lastVibeT = 0;
+let lastVibeT = 0, restartAskT = 0;
 function vibrate(p) {
-  if (!settings || !settings.haptics) return;
+  if (!SET || !SET.haptics) return;
   const now = performance.now();
   if (now - lastVibeT < 35 && (!Array.isArray(p) || p.length <= 1)) return;
   lastVibeT = now;
@@ -5785,12 +5838,22 @@ addEventListener('keydown', e => {
     if (!$('ov-notes').hidden) { closeNotes(); e.preventDefault(); return; }
     if (!$('ov-news').hidden || !$('ov-karne').hidden) { closeSimple(); e.preventDefault(); return; }
     if (G.screen === 'play' || G.screen === 'result') { togglePause(); e.preventDefault(); }
+    else if (G.screen === 'title' || G.screen === 'map') { if (!$('ov-title').hidden) return; showOnly('ov-title'); $('b-resume').focus(); e.preventDefault(); }
     return;
   }
   if (k === 'm' || k === 'M') { SET.musicOn = !SET.musicOn; saveSettings(); auVolumes(); toast(t(SET.musicOn ? 'musicOn' : 'musicOff'), 'info'); return; }
   if (k === 'x' || k === 'X') { SET.sfxOn = !SET.sfxOn; saveSettings(); auVolumes(); toast(t(SET.sfxOn ? 'sfxOn' : 'sfxOff'), 'info'); return; }
   if (k === 'l' || k === 'L') { setLang(SET.lang === 'tr' ? 'en' : 'tr'); return; }
   if (G.screen === 'result' && (k === 'Enter' || k === 'n' || k === 'N') && tag !== 'BUTTON') { e.preventDefault(); if (!$('b-next').hidden) afterBreak(nextFlight); return; }
+  // v2.2: hızlı yeniden başlatma. Sonuç kartında R = Tekrar; uçuşta yanlışlıkla basmayı önlemek için 1,5 sn içinde iki kez R.
+  if ((k === 'r' || k === 'R') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !FLAG.auto) {
+    if (G.screen === 'result' && G.result && !overlayOpen() && !G.paused && !breakBusy) { e.preventDefault(); sfx.click(); afterBreak(restartFlight); return; }
+    if (G.screen === 'play' && G.F && !G.F.over && !overlayOpen() && !G.paused && !VF.on) {
+      const now = performance.now();
+      if (restartAskT > 0 && now - restartAskT < 1500) { restartAskT = 0; restartFlight(); } else { restartAskT = now; toast(t('restartAsk'), 'info'); }
+      return;
+    }
+  }
   if (G.screen !== 'play' || overlayOpen() || G.paused) return;
   if (k === ' ' && tag !== 'BUTTON') { e.preventDefault(); G.keys.burn = true; return; }
   if (k === 'v' || k === 'V') { G.keys.vent = true; return; }
@@ -5879,7 +5942,7 @@ const music = {
   },
   startFlight(F) {
     if (!AU.ctx) return;
-    if (F.D.w !== 'thermal') setTimeout(() => ezan(), 4000);
+    if (F.D.w !== 'thermal') { G.ezanTO = setTimeout(() => ezan(), 4000); }
   },
   stinger() { if (!sfx.ok()) return; const t0 = AU.ctx.currentTime + 0.05; [0, 2, 4, 7].forEach((n, i) => pluck(t0 + i * 0.12, USSAK[n] * 2, 0.6, 0.9, AU.sfx)); },
 };
@@ -6053,6 +6116,7 @@ function fmtTime(s) { return s ? `${Math.floor(s / 60)}:${String(s % 60).padStar
 function buildKarne() {
   const done = PROG.done.filter(Boolean).length, st = achState();
   $('karne-sum').innerHTML = [[`${totalStars()}/${NF * 3}`, t('kStarsTot')], [`${done}/${NF}`, t('kDone')], [DAILY.score >= 0 ? DAILY.score : '–', t('kDaily')], [`${PROG.notes.length}/${FACTS.length}`, t('kNotes')]].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('');
+  $('karne-stats').innerHTML = [[STATS.flown, t('sFlown')], [fmtAir(STATS.air), t('sAir')], [STATS.soft, t('sSoft')], [STATS.bestStreak, t('sBest')]].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('');
   let rows = `<tr><th>${t('kFlight')}</th><th>${t('kStars')}</th><th>${t('kScore')}</th><th>${t('kTime')}</th><th>${t('kFuel')}</th></tr>`;
   for (let i = 0; i < NF; i++) {
     const b = PROG.best[i], n = PROG.stars[i] || 0;
@@ -6061,7 +6125,7 @@ function buildKarne() {
   $('karne-table').innerHTML = rows;
   $('karne-ach').innerHTML = ACH.map(([id]) => `<div class="${st[id] ? 'on' : ''}"><b>${st[id] ? '✓ ' : ''}${t('a_' + id)}</b>${t('a_' + id + '_d')}</div>`).join('');
 }
-function buildNews() { $('news-list').innerHTML = [1, 2, 3].map(n => `<li><b>${t('newsTitle' + n)}</b>${t('newsBody' + n)}</li>`).join(''); }
+function buildNews() { $('news-list').innerHTML = [4, 1, 2, 3].map(n => `<li><b>${t('newsTitle' + n)}</b>${t('newsBody' + n)}</li>`).join(''); }
 function openSimple(id, build, focusId) { G.simpleFrom = ['ov-title', 'ov-pause'].find(o => !$(o).hidden) || 'ov-title'; showOnly(id); build(); $(focusId).focus(); }
 function closeSimple() { showOnly(G.simpleFrom || 'ov-title'); const f = $(G.simpleFrom === 'ov-pause' ? 'b-resume' : 'b-karne'); if (f) f.focus(); }
 function nextOpen() { for (let i = 0; i < NF; i++) if (!PROG.done[i] && unlocked(i)) return i; for (let i = 0; i < NF; i++) if ((PROG.stars[i] || 0) < 3) return i; return 0; }
@@ -6216,7 +6280,7 @@ function openMap() {
 function togglePause() {
   if (G.screen !== 'play' && G.screen !== 'result') return;
   closeVF();
-  G.paused = !G.paused;
+  G.paused = !G.paused; restartAskT = 0;
   G.keys.burn = G.keys.vent = false; G.btn.burn = G.btn.vent = false;
   if (G.paused) { showOnly('ov-pause'); $('b-resume').focus(); } else showOnly(null);
 }
@@ -6232,11 +6296,13 @@ function setQuality(q) {
   sun.castShadow = q !== 'low';
   if (WORLD.cloudVec) WORLD.cloudVec.z = q === 'low' ? 0 : 0.25;
   ENV_UNI.uFx.value = q === 'low' ? 0 : 1;
-  STREAK.mesh.count = q === 'low' ? STREAK.n / 2 : STREAK.n; CROWD.env.count = CROWD.bas.count = q === 'low' ? Math.min(22, CROWD.n) : CROWD.n;
+  STREAK.mesh.count = q === 'low' ? STREAK.n / 2 : STREAK.n;
+  if (q === 'low') { CROWD.env.count = CROWD.bas.count = Math.min(22, CROWD.n); }
+  else { CROWD.env.count = CROWD.bas.count = CROWD.n; }
   applyTexts();
 }
 function toTitle() {
-  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); G.takeoffTO = G.hintTO = null;
+  clearTimeout(G.takeoffTO); clearTimeout(G.hintTO); clearTimeout(G.ezanTO); G.takeoffTO = G.hintTO = G.ezanTO = null;
   closeVF();
   if (G.screen !== 'title' && G.screen !== 'map') setupLaunch(C.REGIONS[0].launch.x, C.REGIONS[0].launch.z);
   placePeople(false); G.paused = false; G.screen = 'title'; G.F = null; G.daily = null; clearMarkers(); hideHud(); $('ov-result').hidden = true; $('ov-end').hidden = true; G.ending = false;
@@ -6271,7 +6337,7 @@ $('b-ver').addEventListener('click', () => { audioInit(); sfx.click(); openSimpl
 $('b-karneclose').addEventListener('click', closeSimple);
 $('b-newsclose').addEventListener('click', closeSimple);
 $('b-skiptips').addEventListener('click', () => { SET.tips = false; saveSettings(); COACH.on = false; buildCoach(); $('coach').hidden = true; toast(t('tipsOff'), 'info'); canvas.focus(); });
-$('seg-tips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SET.tips = b.dataset.v === 'on'; saveSettings(); applyTexts(); });
+$('seg-tips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SET.tips = b.dataset.v === 'on'; if (!SET.tips) COACH.on = false; saveSettings(); applyTexts(); });
 $('seg-cb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SET.colorblind = b.dataset.v === 'on'; saveSettings(); applyTexts(); if (G.F) updateHUD(0, true); });
 if ($('seg-haptics')) $('seg-haptics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SET.haptics = b.dataset.v === 'on'; saveSettings(); applyTexts(); if (SET.haptics) vibrate(30); });
 $('c-pibal').addEventListener('click', () => { audioInit(); launchPibal(); });

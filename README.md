@@ -44,6 +44,13 @@
 
 </details>
 
+## What's new in v2.2 (December 2026)
+
+- **Soft-landing streak:** back-to-back soft landings (score 65+) build a streak shown on the result card with the gap to your previous best; a hard landing or a failed flight resets it. Scoring is unchanged.
+- **Lifetime stats** in the Pilot Log: flights flown, time aloft, soft landings, best streak (local only).
+- **Quick restart:** press `R` twice in flight, or `R` once on the result card.
+- On flights 1-2 the button for the current tip glows.
+
 ## What's new in v2.1 (November 2026)
 
 - **Pilot Log** (`Pilot Karnesi`): best score, shortest time and fuel left for all 12 flights, plus 10 achievements worked out from your saved progress. Local only.
