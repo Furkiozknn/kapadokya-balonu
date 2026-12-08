@@ -3165,7 +3165,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
         </div>
       </div>
       <div class="best" id="best-line"></div>
-      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button">v2.2 · Aralık 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
+      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button" data-t="verTag">v2.2 · Aralık 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
     </div>
   </div>
 
@@ -3222,7 +3222,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
   <div class="overlay" id="ov-news" hidden>
     <div class="panel glass ov-scroll">
       <h2 style="margin:0 0 4px" data-t="news"></h2>
-      <p class="sub" style="color:var(--ink2);margin:0 0 10px">v2.2 · Aralık 2026</p>
+      <p class="sub" style="color:var(--ink2);margin:0 0 10px" data-t="verTag">v2.2 · Aralık 2026</p>
       <ul class="news-list" id="news-list"></ul>
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" id="b-newsclose"><svg><use href="#i-back"/></svg><span data-t="back"></span></button></div>
     </div>
@@ -4043,7 +4043,8 @@ const I18N = {
     a_first: 'İlk iniş', a_first_d: 'Bir uçuşu pistte bitir.', a_3star: 'Üç yıldız', a_3star_d: 'Herhangi bir uçuşta üç yıldız al.', a_r0: 'Göreme turu', a_r0_d: 'Göreme\'nin 4 uçuşunu bitir.', a_r1: 'Uçhisar turu', a_r1_d: 'Uçhisar\'ın 4 uçuşunu bitir.', a_r2: 'Vadi turu', a_r2_d: 'Vadinin 4 uçuşunu bitir.', a_all: 'Vadinin pilotu', a_all_d: '12 uçuşun hepsini bitir.', a_perfect: 'Kusursuz sezon', a_perfect_d: '36 yıldızın hepsini topla.', a_saver: 'Tasarruflu pilot', a_saver_d: 'Yakıtın en az yarısı kalarak in.', a_daily: 'Günün pilotu', a_daily_d: 'Günlük uçuşu bitir.', a_notes: 'Vadi bilgini', a_notes_d: 'Vadi Defteri\'ndeki 6 notun hepsini aç.',
     streakLine: 'Yumuşak iniş serisi: {n} · rekor {b}', streakNew: 'Yeni seri rekoru!', streakEnd: 'Seri bitti ({n}), bir daha dene', vsBest: 'Önceki en iyi {p} puan · fark {d}', restartAsk: 'Baştan almak için R\'ye tekrar bas',
     sFlown: 'Toplam uçuş', sAir: 'Havada geçen süre', sSoft: 'Yumuşak iniş', sBest: 'En uzun seri',
-    newsTitle4: 'İniş serisi ve hızlı baştan alma', newsBody4: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. Uçuşta R\'ye iki kez basınca uçuş baştan başlar. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
+    verTag: 'v2.2 · Aralık 2026',
+    newsTitle4: 'İniş serisi ve hızlı baştan alma', newsTitle4Touch: 'İniş serisi ve istatistikler', newsBody4: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. Uçuşta R\'ye iki kez basınca uçuş baştan başlar. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
     newsBody4Touch: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
     newsTitle1: 'Pilot Karnesi', newsBody1: 'Her uçuşun en iyi skoru, süresi ve kalan yakıtı bir tabloda. Başarımlar kayıtlı ilerlemenden hesaplanır: eski kayıtların açtıkları da hemen görünür.',
     newsTitle2: 'Telefonda düzeltme', newsBody2: 'Üst çubuktaki yıldızlar dar ekranda artık ekran dışına taşmıyor.',
@@ -4105,7 +4106,8 @@ const I18N = {
     a_first: 'First landing', a_first_d: 'Finish a flight on the field.', a_3star: 'Three stars', a_3star_d: 'Earn three stars on any flight.', a_r0: 'Göreme tour', a_r0_d: 'Finish the 4 flights of Göreme.', a_r1: 'Uçhisar tour', a_r1_d: 'Finish the 4 flights of Uçhisar.', a_r2: 'Valley tour', a_r2_d: 'Finish the 4 flights of the valley.', a_all: 'Pilot of the valley', a_all_d: 'Finish all 12 flights.', a_perfect: 'Perfect season', a_perfect_d: 'Collect all 36 stars.', a_saver: 'Thrifty pilot', a_saver_d: 'Land with at least half your fuel left.', a_daily: 'Pilot of the day', a_daily_d: 'Finish the Daily Flight.', a_notes: 'Valley scholar', a_notes_d: 'Unlock all 6 Valley Notebook notes.',
     streakLine: 'Soft-landing streak: {n} · best {b}', streakNew: 'New streak record!', streakEnd: 'Streak ended at {n}, go again', vsBest: 'Previous best {p} pts · {d}', restartAsk: 'Press R again to restart',
     sFlown: 'Flights flown', sAir: 'Time aloft', sSoft: 'Soft landings', sBest: 'Best streak',
-    newsTitle4: 'Landing streak and quick restart', newsBody4: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. Press R twice in flight to restart it. On the first flights the button for the current tip glows.',
+    verTag: 'v2.2 · December 2026',
+    newsTitle4: 'Landing streak and quick restart', newsTitle4Touch: 'Landing streak and stats', newsBody4: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. Press R twice in flight to restart it. On the first flights the button for the current tip glows.',
     newsBody4Touch: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. On the first flights the button for the current tip glows.',
     newsTitle1: 'Pilot Log', newsBody1: 'The best score, time and fuel left of every flight in one table. Achievements are worked out from your saved progress, so old saves show what they already earned.',
     newsTitle2: 'Phone fix', newsBody2: 'The stars in the top bar no longer run off the edge of narrow screens.',
