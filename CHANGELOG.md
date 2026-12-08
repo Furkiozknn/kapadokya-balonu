@@ -1,5 +1,21 @@
 # Değişiklik günlüğü
 
+## v2.2 · Aralık 2026
+
+Oyunun dengesi, puanlaması, uçuş/hedef üretimi ve fiziği değişmedi; yeni özellikler ekleme olarak gelir, eski kayıtlarla olduğu gibi açılır.
+
+### Yenilikler
+- **Yumuşak iniş serisi:** üst üste yumuşak inişler (puan 65 ve üstü, oyunun "iniş" eşiği) seri oluşturur. Sonuç kartında seri ve rekoru görünür; sert iniş ya da başarısız uçuş seriyi sıfırlar. Seri 2 ve üstündeyken kısa bir ses çalar (efekt sesi kapalıysa duyulmaz).
+- **Önceki en iyiyle karşılaştırma:** sonuç kartında bu uçuşun (Günlük Uçuş'ta günlüğün) önceki en iyi puanı ve aradaki fark.
+- **Pilot Karnesi istatistikleri:** toplam uçuş, havada geçen süre, yumuşak iniş sayısı, en uzun seri.
+- **Hızlı yeniden başlatma:** uçuşta `R`'ye 1,5 sn içinde iki kez basmak uçuşu baştan başlatır (tek basış yalnızca uyarır); sonuç kartında `R` tek basışla Tekrar'dır.
+- **İlk uçuş vurgusu:** uçuş 1-2'de sıradaki ipucunun düğmesi (brülör, sonra supap) parlar. İpuçları kapalıysa görünmez.
+- Yenilikler penceresine ve sürüm etiketine (v2.2) yeni girdi eklendi; tüm metinler TR/EN.
+
+### Teknik
+- Yeni kayıt anahtarı: `arena.kapadokya.stats` (`flown, landed, soft, air, streak, bestStreak`). Mevcut anahtarlara dokunulmadı.
+- Azaltılmış hareket (sistem ya da Erişilebilirlik paneli) açıkken yeni animasyonlar kapanır; `?auto` ve `?nosave` yeni anahtarı yazmaz.
+
 ## v2.1 · Kasım 2026
 
 Oyunun adresi, kayıt anahtarları ve oynanış değişmedi; eski kayıtlarla olduğu gibi açılır.
