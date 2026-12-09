@@ -1,5 +1,17 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Oyunun dengesi, puanlaması, uçuş/hedef üretimi ve fiziği değişmedi; yeni özellikler ekleme olarak gelir, eski kayıtlarla olduğu gibi açılır.
+
+### Yenilikler
+- **Oyun kolu desteği:** standart eşlemeli kollarda A/sağ tetik brülör, B/sol tetik supap (basılı tutulur), X fotoğraf, Y pilot balonu, LB işaret, RB kamera, yön tuşu ↑ Altın Saat vizörü, Start duraklat; sonuç kartında A = sonraki uçuş. Bir tuşa ilk basışta kısa ipucu çıkar. Yalnızca oyuncu girdisidir; `?auto` ve bot etkilenmez.
+- **Yazı boyutu gerçekten çalışıyor:** Erişilebilirlik panelindeki "yazı boyutu" kaydırıcısı artık oyunun panellerini (menü, harita, ayarlar, sonuç kartı vb.) ve bildirimlerini büyütür. Uçuş sırasındaki HUD yerleşimi değişmez.
+- **Yakınlaştırma kilidi kalktı:** sayfa açıklamasındaki `user-scalable=no` / `maximum-scale=1` kaldırıldı; oyun alanındaki sürükleme/çimdikleme hareketleri aynen çalışır.
+
+### Teknik
+- Yeni kayıt anahtarı yok. Sürüm etiketi v2.3.
+
 ## v2.2 · Aralık 2026
 
 Oyunun dengesi, puanlaması, uçuş/hedef üretimi ve fiziği değişmedi; yeni özellikler ekleme olarak gelir, eski kayıtlarla olduğu gibi açılır.
