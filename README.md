@@ -44,6 +44,11 @@
 
 </details>
 
+## What's new in v2.3 (December 2026)
+
+- **Gamepad support** (standard mapping): A / right trigger burner, B / left trigger vent (hold), X photo, Y pilot balloon, LB marker, RB camera, D-pad up Golden Hour viewfinder, Start pause, A = next flight on the result card.
+- **Text size now works:** the Accessibility panel's text-size slider scales the menus, panels and toasts (the in-flight HUD layout is unchanged). Browser zoom is no longer blocked.
+
 ## What's new in v2.2 (December 2026)
 
 - **Soft-landing streak:** back-to-back soft landings (score 65+) build a streak shown on the result card with the gap to your previous best; a hard landing or a failed flight resets it. Scoring is unchanged.

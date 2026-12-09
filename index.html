@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kapadokya Balonu</title>
 <meta name="arena-game" content="kapadokya-balonu">
 <meta name="description" content="Dümensiz sıcak hava balonu: yalnızca brülör ve supap var. Her yükseklikte rüzgâr başka yöne eser; gitmek istediğin yöne esen katmanı seç. Kapadokya'da gün doğumu, tarayıcıda ücretsiz.">
@@ -1113,6 +1113,9 @@ b, .num { font-variant-numeric: tabular-nums; }
   overflow: auto;
 }
 .panel.wide { width: min(96vw, 920px); }
+/* v2.3: Arena erişilebilirlik panelindeki "yazı boyutu" kaydırıcısı artık panellerin ve bildirimlerin içeriğini ölçekler
+   (1 = değişiklik yok; panel kaydırılabilir olduğu için büyük yazıda taşmaz). Uçuş HUD'una dokunulmaz. */
+.panel > *, .toast { zoom: var(--arena-text-scale, 1); }
 .panel h2 {
   margin: 0 0 14px;
   font-family: var(--font-title);
@@ -3165,7 +3168,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
         </div>
       </div>
       <div class="best" id="best-line"></div>
-      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button" data-t="verTag">v2.2 · Aralık 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
+      <div class="footer"><a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Game Arena</a> · built by Claude Opus 5.5<br><button class="vtag" id="b-ver" type="button" data-t="verTag">v2.3 · Aralık 2026</button> · <a class="hub" id="a-hub" href="https://furkiozknn.github.io/" data-t="otherGames"></a></div>
     </div>
   </div>
 
@@ -3222,7 +3225,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
   <div class="overlay" id="ov-news" hidden>
     <div class="panel glass ov-scroll">
       <h2 style="margin:0 0 4px" data-t="news"></h2>
-      <p class="sub" style="color:var(--ink2);margin:0 0 10px" data-t="verTag">v2.2 · Aralık 2026</p>
+      <p class="sub" style="color:var(--ink2);margin:0 0 10px" data-t="verTag">v2.3 · Aralık 2026</p>
       <ul class="news-list" id="news-list"></ul>
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" id="b-newsclose"><svg><use href="#i-back"/></svg><span data-t="back"></span></button></div>
     </div>
@@ -4043,7 +4046,7 @@ const I18N = {
     a_first: 'İlk iniş', a_first_d: 'Bir uçuşu pistte bitir.', a_3star: 'Üç yıldız', a_3star_d: 'Herhangi bir uçuşta üç yıldız al.', a_r0: 'Göreme turu', a_r0_d: 'Göreme\'nin 4 uçuşunu bitir.', a_r1: 'Uçhisar turu', a_r1_d: 'Uçhisar\'ın 4 uçuşunu bitir.', a_r2: 'Vadi turu', a_r2_d: 'Vadinin 4 uçuşunu bitir.', a_all: 'Vadinin pilotu', a_all_d: '12 uçuşun hepsini bitir.', a_perfect: 'Kusursuz sezon', a_perfect_d: '36 yıldızın hepsini topla.', a_saver: 'Tasarruflu pilot', a_saver_d: 'Yakıtın en az yarısı kalarak in.', a_daily: 'Günün pilotu', a_daily_d: 'Günlük uçuşu bitir.', a_notes: 'Vadi bilgini', a_notes_d: 'Vadi Defteri\'ndeki 6 notun hepsini aç.',
     streakLine: 'Yumuşak iniş serisi: {n} · rekor {b}', streakNew: 'Yeni seri rekoru!', streakEnd: 'Seri bitti ({n}), bir daha dene', vsBest: 'Önceki en iyi {p} puan · fark {d}', restartAsk: 'Baştan almak için R\'ye tekrar bas',
     sFlown: 'Toplam uçuş', sAir: 'Havada geçen süre', sSoft: 'Yumuşak iniş', sBest: 'En uzun seri',
-    verTag: 'v2.2 · Aralık 2026',
+    verTag: 'v2.3 · Aralık 2026', padOn: 'Oyun kolu bağlandı: A brülör, B supap, X fotoğraf, Y pibal, Start duraklat',
     newsTitle4: 'İniş serisi ve hızlı baştan alma', newsTitle4Touch: 'İniş serisi ve istatistikler', newsBody4: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. Uçuşta R\'ye iki kez basınca uçuş baştan başlar. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
     newsBody4Touch: 'Üst üste yumuşak inişler seri oluşturur; sonuç kartında önceki en iyiyle fark görünür. Pilot Karnesi\'ne toplam istatistikler eklendi. İlk uçuşlarda sıradaki ipucunun düğmesi parlar.',
     newsTitle1: 'Pilot Karnesi', newsBody1: 'Her uçuşun en iyi skoru, süresi ve kalan yakıtı bir tabloda. Başarımlar kayıtlı ilerlemenden hesaplanır: eski kayıtların açtıkları da hemen görünür.',
@@ -4106,7 +4109,7 @@ const I18N = {
     a_first: 'First landing', a_first_d: 'Finish a flight on the field.', a_3star: 'Three stars', a_3star_d: 'Earn three stars on any flight.', a_r0: 'Göreme tour', a_r0_d: 'Finish the 4 flights of Göreme.', a_r1: 'Uçhisar tour', a_r1_d: 'Finish the 4 flights of Uçhisar.', a_r2: 'Valley tour', a_r2_d: 'Finish the 4 flights of the valley.', a_all: 'Pilot of the valley', a_all_d: 'Finish all 12 flights.', a_perfect: 'Perfect season', a_perfect_d: 'Collect all 36 stars.', a_saver: 'Thrifty pilot', a_saver_d: 'Land with at least half your fuel left.', a_daily: 'Pilot of the day', a_daily_d: 'Finish the Daily Flight.', a_notes: 'Valley scholar', a_notes_d: 'Unlock all 6 Valley Notebook notes.',
     streakLine: 'Soft-landing streak: {n} · best {b}', streakNew: 'New streak record!', streakEnd: 'Streak ended at {n}, go again', vsBest: 'Previous best {p} pts · {d}', restartAsk: 'Press R again to restart',
     sFlown: 'Flights flown', sAir: 'Time aloft', sSoft: 'Soft landings', sBest: 'Best streak',
-    verTag: 'v2.2 · December 2026',
+    verTag: 'v2.3 · December 2026', padOn: 'Gamepad connected: A burner, B vent, X photo, Y pibal, Start pause',
     newsTitle4: 'Landing streak and quick restart', newsTitle4Touch: 'Landing streak and stats', newsBody4: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. Press R twice in flight to restart it. On the first flights the button for the current tip glows.',
     newsBody4Touch: 'Back-to-back soft landings build a streak, and the result card shows the gap to your previous best. The Pilot Log gained lifetime stats. On the first flights the button for the current tip glows.',
     newsTitle1: 'Pilot Log', newsBody1: 'The best score, time and fuel left of every flight in one table. Achievements are worked out from your saved progress, so old saves show what they already earned.',
@@ -5042,7 +5045,7 @@ function updateMarkers(F, time) {
 const G = {
   screen: 'title', paused: false, hidden: false, simming: false, F: null, idx: 0, speed: FLAG.speed || (FLAG.auto ? 2 : 1), acc: 0, time: 0,
   cam: { mode: FLAG.cam || 'chase', yaw: 0, pitch: 0.22, dist: 75, mapH: 700, tx: 0, ty: 0, tz: 0, shake: 0 },
-  keys: { burn: false, vent: false }, btn: { burn: false, vent: false }, mouseBurn: false, active: null, sel: 0, album: [], snapReq: null,
+  keys: { burn: false, vent: false }, btn: { burn: false, vent: false }, pad: { burn: false, vent: false }, mouseBurn: false, active: null, sel: 0, album: [], snapReq: null,
   resultT: -1, endT: 0, hintT: 0, lastToast: {}, introT: 0, ending: false, dispFuel: 1,
   daily: null, flightNotes: [], gustT: 0, gustCD: 0, gustWarn: 0, gustRow: -1,
   reduced: false, share: null, // Arena "Reduce motion" (no camera shake, no shutter flash); what the open Share button shares
@@ -5113,7 +5116,7 @@ function stepFixed(h) {
     inp = C.botInput(F, h);
     if (inp.photo) doPhoto(); if (inp.drop) doDrop();
     if (FLAG.auto && !F.S.onGround && F.t >= PIBAL.next && REVEAL.some(r => !r)) launchPibal();
-  } else inp = { burn: G.keys.burn || G.btn.burn || G.mouseBurn, vent: G.keys.vent || G.btn.vent };
+  } else inp = { burn: G.keys.burn || G.btn.burn || G.mouseBurn || G.pad.burn, vent: G.keys.vent || G.btn.vent || G.pad.vent };
   G.inp = inp;
   C.step(F, inp, h);
   stepPibals(F, h);
@@ -5875,7 +5878,39 @@ addEventListener('keyup', e => {
   if (e.key === ' ') G.keys.burn = false;
   if (e.key === 'v' || e.key === 'V') G.keys.vent = false;
 });
-addEventListener('blur', () => { G.keys.burn = G.keys.vent = false; G.btn.burn = G.btn.vent = false; G.mouseBurn = false; });
+addEventListener('blur', () => { G.keys.burn = G.keys.vent = false; G.btn.burn = G.btn.vent = false; G.mouseBurn = false; G.pad.burn = G.pad.vent = false; });
+// v2.3: oyun kolu desteği (standart eşleme). A/RT brülör (basılı), B/LT supap (basılı), X fotoğraf, Y pibal, LB işaret,
+// RB kamera, ↑ Altın Saat vizörü, Start duraklat, sonuç kartında A = sonraki. Yalnızca oyuncu girdisi (?auto/bot'ta kapalı).
+let padPrev = [], padSeen = false;
+function padPoll() {
+  if (FLAG.auto || typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') return;
+  let gp = null;
+  try { const l = navigator.getGamepads(); for (let i = 0; l && i < l.length; i++) if (l[i] && l[i].connected && l[i].buttons && l[i].buttons.length >= 10) { gp = l[i]; break; } } catch (err) { return; }
+  if (!gp) { G.pad.burn = G.pad.vent = false; padPrev = []; return; }
+  const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed);
+  const cur = []; for (let i = 0; i < 16; i++) cur[i] = b(i);
+  const hit = i => cur[i] && !padPrev[i];
+  const any = cur.some(Boolean);
+  if (any && !padSeen) { padSeen = true; toast(t('padOn'), 'info'); }
+  const wasStart = hit(9);
+  if (wasStart && (G.screen === 'play' || G.screen === 'result') && $('ov-settings').hidden && $('ov-notes').hidden && $('ov-gallery').hidden && $('ov-news').hidden && $('ov-karne').hidden && !VF.on) togglePause();
+  const live = G.screen === 'play' && G.F && !G.F.over && !overlayOpen() && !G.paused;
+  if (live) {
+    G.pad.burn = cur[0] || cur[7]; G.pad.vent = cur[1] || cur[6];
+    if (VF.on) { if (hit(0) || hit(2)) { G.pad.burn = false; shootVF(); } if (hit(1)) { G.pad.vent = false; closeVF(); } }
+    else {
+      if (hit(2)) doPhoto();
+      if (hit(3)) launchPibal();
+      if (hit(4)) doDrop();
+      if (hit(5)) cycleCam();
+      if (hit(12)) openVF();
+    }
+  } else {
+    G.pad.burn = G.pad.vent = false;
+    if (hit(0) && G.screen === 'result' && G.result && !overlayOpen() && !G.paused && !breakBusy && !$('b-next').hidden) afterBreak(nextFlight);
+  }
+  padPrev = cur;
+}
 function cycleSpeed() { G.speed = G.speed >= 4 ? 1 : G.speed * 2; $('b-speed').textContent = G.speed + '×'; toast(t('speedT', { s: G.speed }), 'info'); }
 
 // ---------------------------------------------------------------------------
@@ -6583,6 +6618,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (G.hidden) return;
+  padPoll();
   mouseHold();
   update(dt);
   if (G.F && G.screen === 'play') updateGust(G.F, dt * G.speed * vfSlowRate());
